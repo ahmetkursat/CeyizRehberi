@@ -1,20 +1,52 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# 🏠 Çeyiz Rehberi — Veri Odaklı Beyaz Eşya & Elektronik Karar Destek Platformu
 
-# Run and deploy your AI Studio app
+**Çeyiz Rehberi**, ev kurma sürecindeki çiftlerin mağaza ziyaretleri öncesinde beyaz eşya ve tüketici elektroniği kategorilerindeki teknik terimleri anlaması, *"Bu özellik benim için gerçekten gerekli mi?"* sorusuna net yanıt bulması ve bütçesini doğru yönetmesi amacıyla geliştirilmiş, **bağımsız ve mobil öncelikli** bir rehber uygulamasıdır.
 
-This contains everything you need to run your app locally.
+---
 
-View your app in AI Studio: https://ai.studio/apps/a1f60a4d-9c0b-4951-9092-f343a9a30b0c
+## 🎯 Projenin Amacı ve Çözülen Problem
 
-## Run Locally
+Perakende satış noktalarındaki teknik jargon (ör. *Zeolit kurutma, Full No Frost, Dual Cooling, VRR, eARC, pirolitik temizlik*) ve gerçek hayatta nadiren kullanılan ek özellikler, alıcıların bütçelerini verimsiz kullanmasına neden olmaktadır. Bu proje; marka bağımsız, bilgi paneli (dashboard) estetiğinde, veriye dayalı bir filtreleme ve öğrenme deneyimi sunar.
 
-**Prerequisites:**  Node.js
+---
 
+## ✨ Öne Çıkan Özellikler
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+### 📚 Kapsamlı Kategori Rehberleri
+Her kategori sayfası; önem dağılım grafikleri, fiyat etkisi rozetleri, teknik detay akordeonları, yan yana karşılaştırma tabloları ve pazarlama tuzakları analizleriyle standart bir bilgi mimarisine sahiptir:
+
+* **Bulaşık Makinesi:** Program verimliliği, kapasite (kişilik), dB ses analizleri, üçüncü çekmece ve kurutma teknolojileri.
+* **Buzdolabı:** Statik / Low Frost / No Frost / Full No Frost mimarileri, net hacim seçimi, iklim sınıfları ve kompresör teknolojileri.
+* **Ankastre Set (Fırın, Ocak, Davlumbaz):** İndüksiyon vs. Gazlı ocak altyapı gereksinimleri, pirolitik/katalitik temizlik ve standart niş ölçüleri.
+* **Kurutma Makinesi:** Yoğuşmalı vs. Isı pompalı sistemler, kWh tüketim farkları ve yerleşim/kule montajı kuralları.
+* **Televizyon:** Panel teknolojileri (LED, QLED, Mini LED, OLED), gerçek yenileme hızı (Hz), HDMI 2.1 standartları ve oturma mesafesi oranları.
+
+### 🛠️ İnteraktif Karar ve Hesaplama Araçları (Sunucusuz / Client-Side)
+
+* **Bana Hangisi Uygun? Sihirbazı:** Kullanım alışkanlıklarına göre marka önermeden ideal teknik özellik setini belirler.
+* **TV İzleme Mesafesi Hesaplayıcı:** Oturma mesafesine göre önerilen ekran boyutunu (inç) ve ekran alanı farklarını hesaplar.
+* **Yan Yana Karşılaştırma Aracı:** Seçilen iki teknolojinin maliyet, tüketim ve pratik fayda farklarını tablo halinde sunar.
+* **Isı Pompası Amortisman (Geri Ödeme) Hesaplayıcı:** Güncel elektrik birim fiyatı ve haftalık kullanım sıklığına göre enerji tasarrufunun maliyet farkını kaç yılda kapattığını hesaplar.
+* **Ankastre Niş Ölçü Kontrol Aracı:** Mutfak dolabı boşluk ölçülerinin standart cihazlarla uyumluluğunu denetler.
+* **Çeyiz Bütçe Planlayıcı:** Kategori bazlı harcama dağılımını ve toplam bütçe oranlarını tarayıcı belleğinde (`localStorage`) takip eder.
+* **Yazdırılabilir Çeyiz Kontrol Listesi:** İlerleme çubuğu destekli, mağaza öncesi ve teslimat anı kontrol maddeleri içeren interaktif liste.
+* **A–Z Teknik Terimler Sözlüğü:** Anlık arama destekli, günlük hayattan benzetmelerle zenginleştirilmiş kavram sözlüğü.
+
+---
+
+## 🏗️ Teknik Mimari ve Tasarım Yaklaşımı
+
+* **Zero-Dependency & Single-File Architecture:** Harici bir framework veya build adımı gerektirmez; tüm HTML, CSS ve Vanilla JavaScript tek bir dosya içinde modüler olarak yapılandırılmıştır.
+* **SPA (Single Page Application) Deneyimi:** Hash tabanlı yönlendirme (`#ana-sayfa`, `#buzdolabi`, `#araclar` vb.) ile sayfa yenilenmeden hızlı geçişler sağlar; dinamik olarak `document.title`, `meta description` ve `FAQPage` JSON-LD şemalarını günceller.
+* **Mobil Öncelikli ve Erişilebilir (A11y):** Sabit mobil alt navigasyon çubuğu, yatay kaydırılabilir veri tabloları, klavye ile gezilebilir akordeonlar, ARIA etiketleri ve WCAG kontrast standartlarına uygun **Açık / Koyu Tema** desteği bulunur.
+* **Yazdırma Optimizasyonu (`@media print`):** Kontrol listesi ve bütçe özetlerinin temiz bir A4 çıktısı olarak alınabilmesi için özel yazdırma stilleri içerir.
+
+---
+
+## 🚀 Kurulum ve Çalıştırma
+
+Proje tamamen istemci taraflı (client-side) çalıştığı için herhangi bir sunucu kurulumuna ihtiyaç duymaz:
+
+1. Depoyu bilgisayarınıza klonlayın:
+   ```bash
+   git clone [https://github.com/kullanici-adiniz/ceyiz-rehberi.git](https://github.com/kullanici-adiniz/ceyiz-rehberi.git)
